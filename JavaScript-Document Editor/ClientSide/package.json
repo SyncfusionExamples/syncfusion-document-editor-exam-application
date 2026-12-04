@@ -1,9 +1,0 @@
-{
-  "name": "syncfusion-document-editor-client",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "npx --yes http-server . -p 5173 -c-1 -o",
-    "start": "npm run dev"
-  }
-}
