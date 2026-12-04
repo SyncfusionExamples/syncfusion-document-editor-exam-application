@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Syncfusion.DocToPDFConverter.Wpf" Version="35.2.15" />
+    <PackageReference Include="Syncfusion.SfRichTextBoxAdv.WPF" Version="35.2.15" />
+    <PackageReference Include="Syncfusion.SfRichTextRibbon.WPF" Version="35.2.15" />
+    <PackageReference Include="Syncfusion.Themes.Windows11Light.WPF" Version="35.2.15" />
+  </ItemGroup>
+
+</Project>
