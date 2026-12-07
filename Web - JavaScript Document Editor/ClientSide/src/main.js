@@ -1,10 +1,11 @@
 const { DocumentEditorContainer, Toolbar, Ribbon } = ej.documenteditor;
-// sampleDocument and blankDocument come from sample-document.js, loaded first in index.html.
+
 
 DocumentEditorContainer.Inject(Toolbar, Ribbon);
 
 // The trailing slash is required: endpoints are built as `${SERVICE_URL}Export`.
 const SERVICE_URL = 'https://localhost:7194/api/DocumentEditor/';
+const EXAM_DOCUMENT_NAME = 'Exam_Question_Paper.docx';
 const PDF_MENU_ID = 'export-pdf';
 const NEW_MENU_ID = 'new-a4';
 
@@ -23,14 +24,34 @@ const container = new DocumentEditorContainer({
     'Print',
   ],
   fileMenuItemClick: (args) => {
-    if (args.item.id === NEW_MENU_ID) container.documentEditor.open(blankDocument);
+    if (args.item.id === NEW_MENU_ID) container.documentEditor.openBlank();
     if (args.item.id === PDF_MENU_ID) exportAsPdf();
   },
-  created: () => container.documentEditor.open(sampleDocument),
+ created: () => loadExamPaper(),
 });
 // DOCX/RTF/HTML files are converted to SFDT by this web service when opened.
 container.serviceUrl = SERVICE_URL;
 container.appendTo('#editor');
+
+
+/// Loads Exam_Question_Paper.docx (relative URL, so it works under any base path),
+// converts it to SFDT through the web service's Import endpoint and opens it.
+async function loadExamPaper() {
+  const editor = container.documentEditor;
+  try {
+    const response = await fetch('./src/Exam_Question_Paper.docx');
+    if (!response.ok) throw new Error('Failed to fetch the document (' + response.status + ')');
+    const formData = new FormData();
+    formData.append('files', await response.blob(), 'Exam_Question_Paper.docx');
+    const imported = await fetch(SERVICE_URL + 'Import', { method: 'POST', body: formData });
+    if (!imported.ok) throw new Error('Import failed (' + imported.status + ')');
+    editor.open(await imported.text());
+    editor.documentName = 'Exam_Question_Paper';
+  } catch (error) {
+    console.error(error);
+    editor.openBlank();
+  }
+}
 
 
 // Exports the document as a PDF in the browser. Each page is rendered as an image with
