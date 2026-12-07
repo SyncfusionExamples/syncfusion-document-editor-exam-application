@@ -1,26 +1,35 @@
-# WPF DOCX Editor
+# WPF DOCX Editor (exam sample)
 
-A desktop word processor for Windows. It opens, edits and saves Word documents and exports them to PDF. It runs fully offline.
+A WPF sample that shows an exam question paper in the Syncfusion Rich Text Editor. You can edit the document, change its page size, and export it to PDF. The app works offline and makes no network calls.
 
-## Key features
+## What the sample does
 
-- Import and export DOCX. DOC, DOTX, RTF, HTML and TXT also open, and DOCX, DOC, RTF, HTML and TXT also save.
-- Text and paragraph formatting from the ribbon: fonts, styles, alignment, lists, spacing, indents and colours.
-- Tables, headers, footers, page numbers, page breaks.
-- New documents start as A4 (210 x 297 mm) with 1-inch margins.
-- PDF export through Syncfusion DocIO and the DocToPDF converter, with no network calls.
-- A toolbar and a ribbon File menu that run the same commands, plus keyboard shortcuts.
+- **Opens a bundled paper.** On start, the app loads `Assets/Exam_Question_Paper.docx` into the editor.
+- **Edits with the ribbon.** The Syncfusion ribbon gives you fonts, styles, alignment, lists, spacing, tables and other formatting.
+- **Changes the page size.** The Size box in the top bar lists nine sizes: Letter, Tabloid, Legal, Statement, Executive, A3, A4, B4 (JIS) and B5 (JIS). Choosing a size sets the page size of every section in the open document.
+- **Exports to PDF.** Export PDF saves the open document as a PDF. The editor content is converted to DOCX in memory, then to PDF. No file is written until you pick a save location.
+- **Shows unsaved changes.** The window title adds `*` after you edit the document.
 
 ## Technology stack
 
 | Part | Choice |
 |---|---|
 | Runtime | .NET 8 (`net8.0-windows`) |
-| UI | WPF |
+| UI | WPF, with a Syncfusion `RibbonWindow` |
 | Editor and ribbon | Syncfusion `SfRichTextBoxAdv` and `SfRichTextRibbon` 35.2.15 |
 | DOCX handling | Syncfusion DocIO, a dependency of the editor package |
 | PDF export | `Syncfusion.DocToPDFConverter.Wpf` and `Syncfusion.Pdf.Wpf` |
 | Theme | Syncfusion Windows 11 Light |
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `WPFDOCXEditorApp/MainWindow.xaml` | Window, top bar with Export PDF and the Size box, ribbon and editor |
+| `WPFDOCXEditorApp/MainWindow.xaml.cs` | Startup document load, page size handling, title updates |
+| `WPFDOCXEditorApp/PdfExporter.cs` | Editor to PDF conversion |
+| `WPFDOCXEditorApp/App.xaml.cs` | Syncfusion licence registration from an environment variable |
+| `WPFDOCXEditorApp/Assets/Exam_Question_Paper.docx` | The paper the app opens at start |
 
 ## Setup and run
 
@@ -29,32 +38,27 @@ You need Windows, the .NET 8 SDK and a Syncfusion licence key.
 ```
 set SYNCFUSION_LICENSE_KEY=<your key>
 dotnet build
-dotnet run --project WPFDOCXEditorApp
+cd WPFDOCXEditorApp
+dotnet run
 ```
 
-The key is read from the environment variable and checked locally. It is never stored in source. Without a key, Syncfusion shows its trial banner.
+Run `dotnet run` from the `WPFDOCXEditorApp` folder. The app loads the paper with the relative path `Assets/Exam_Question_Paper.docx`. If you run it from another folder, the start-up load fails.
+
+The licence key is read from the `SYNCFUSION_LICENSE_KEY` environment variable and checked locally. It is never stored in source. Without a key, Syncfusion shows its trial banner.
 
 ## Usage guide
 
-| Action | Toolbar button | File menu item | Shortcut |
-|---|---|---|---|
-| New document | New | New | Ctrl+N |
-| Open a document | Import DOCX | Open | Ctrl+O |
-| Save | Save | Save | Ctrl+S |
-| Save under a new name | Save As | Save as | Ctrl+Shift+S |
-| Save a copy as DOCX | Export DOCX | Export DOCX | none |
-| Export to PDF | Export PDF | Export PDF | Ctrl+Shift+E |
-| Print | none | Print | none |
-| Close the app | none | Exit | Alt+F4 |
+| Action | Where | Shortcut |
+|---|---|---|
+| Export the document to PDF | Export PDF button in the top bar | Ctrl+Shift+E |
+| Change the page size | Size box in the top bar | none |
+| Format text, tables and layout | Ribbon tabs | Editor shortcuts |
 
-- **Import and export DOCX.** Import DOCX opens a file and makes it the current document. Export DOCX writes a copy and leaves the current file name and unsaved state alone. Save writes to the current file.
-- **Edit.** Use the ribbon tabs for formatting, tables, headers and footers, page numbers, and page setup. Ctrl+Enter inserts a page break.
-- **Export PDF.** Choose Export PDF and pick a file name. The editor content is converted to DOCX in memory and then to PDF.
+- **Export PDF.** Click Export PDF or press Ctrl+Shift+E. Pick a file name in the save dialog. The status bar shows the path after a successful export. If the file cannot be written, an error message appears.
+- **Page size.** Pick a size in the Size box. The change applies to the whole document in the editor. It does not change the source `.docx` file.
 
 ## Known limitations
 
 - **PDF layout.** The PDF comes from DocIO's layout engine, not the on-screen layout. Pagination can differ slightly on complex documents. Check the PDF of any layout-critical document.
 - **Fonts.** The converter uses fonts installed on the machine. A missing font is replaced, which can change line breaks.
 - **Word features.** Some content, such as SmartArt, some charts and complex fields, may not be editable or may not round-trip exactly.
-- **Page setup.** Only new documents get A4 automatically. Opened files keep their own page setup. Change it on the ribbon Layout tab.
-- **Page units.** A4 is set as 793.7 x 1122.5 units at 96 DPI. Check that a new document shows A4 pages.
