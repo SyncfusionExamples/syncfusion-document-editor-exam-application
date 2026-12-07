@@ -168,7 +168,6 @@ async function exportAsPdf() {
 ```
 DocumentEditor-JS/
 ├── index.html             Page shell, #editor element
-├── package.json           Project scripts (dev, start)
 ├── scripts/               Syncfusion Document Editor script (ej2-document.min.js)
 ├── styles/                Syncfusion Material theme (material.min.css)
 └── src/
@@ -188,19 +187,7 @@ DocumentEditor-JS/
 
 1. Start the web service first. Follow [Run the server side (ASP.NET Core web service)](#run-the-server-side-aspnet-core-web-service).
 
-2. Open a terminal in the `ClientSide` folder.
-
-   ```bash
-   cd ClientSide
-   ```
-
-3. Start the development server. This sample has no packages to install.
-
-   ```bash
-   npm run dev
-   ```
-
-4. Open the local address the command prints in your browser. The editor shows the sample document.
+2. Open the `index.html` file in a web browser. The JavaScript (ES5) DOCX Editor is rendered with a toolbar and an editable document area.
 
 ## Run the server side (ASP.NET Core web service)
 
