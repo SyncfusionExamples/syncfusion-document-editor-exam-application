@@ -133,7 +133,7 @@ fileMenuItemClick: (args) => {
 Set `serviceUrl` to the Syncfusion Document Editor web service. When you choose **Open**, the service converts DOCX, RTF and HTML files to SFDT so the editor can display them.
 
 ```js
-const SERVICE_URL = 'http://localhost:62869/api/documenteditor/';
+const SERVICE_URL = 'https://localhost:7194/api/documenteditor/';
 
 container.serviceUrl = SERVICE_URL;
 ```
@@ -202,10 +202,10 @@ Open, Export and other server-backed features call an ASP.NET Core web service. 
    dotnet run
    ```
 
-3. Note the URL the service listens on. For example, `http://localhost:62869/`.
+3. Note the URL the service listens on. For example, `https://localhost:7194`.
 
-4. Set `serviceUrl` in `src/main.js` to that URL with `api/documenteditor/` added at the end. If your running web service URL is `http://localhost:62869/`, set the `serviceUrl` as shown below:
+4. Set `serviceUrl` in `src/main.js` to that URL with `api/documenteditor/` added at the end. If your running web service URL is `https://localhost:7194`, set the `serviceUrl` as shown below:
 
    ```js
-   container.serviceUrl = "http://localhost:62869/api/documenteditor/";
+   container.serviceUrl = "https://localhost:7194/api/documenteditor/";
    ```
