@@ -11,7 +11,7 @@ Use it as a starting point when you need to:
 - Export a document as PDF.
 - Build a document from code in the SFDT format.
 
-The editor opens with a one-page sample article. The sample loads the Syncfusion scripts and the Material 3 theme from the local `scripts` and `styles` folders, so it needs no component packages. Open and PDF export use an ASP.NET Core web service that you run locally.
+The editor opens with a one-page sample article. The sample loads the Syncfusion scripts and the Material 3 theme from the local `ClientSide/src` and `ClientSide/styles` folders, so it needs no component packages. Open and PDF export use an ASP.NET Core web service that you run locally.
 
 ## Features
 
@@ -166,15 +166,21 @@ async function exportAsPdf() {
 ## Folder Structure
 
 ```
-DocumentEditor-JS/
-├── index.html             Page shell, #editor element
-├── scripts/               Syncfusion Document Editor script (ej2-document.min.js)
-├── styles/                Syncfusion Material theme (material.min.css)
-└── src/
-    ├── main.js            Creates the DocumentEditorContainer, File menu and PDF export
-    ├── sample-document.js SFDT builders for the sample and blank documents
-    └── style.css          Page layout and title bar styles
+Web - JavaScript Document Editor/
+├── README.md
+├── ClientSide/
+│   ├── index.html                Page shell, #editor element
+│   ├── src/
+│   │   ├── ej2-document.min.js   Syncfusion Document Editor script
+│   │   ├── main.js               Creates the DocumentEditorContainer, File menu and PDF export
+│   │   └── sample-document       Editor Content
+│   └── styles/
+│       ├── material.min.css      Syncfusion Material theme
+│       └── style.css             Page layout and title bar styles
+└── ServerSide/
+    └── ASP.NET Core/ServerSide/  ASP.NET Core web service (Controllers, Program.cs)
 ```
+
 
 ## How to Run the Sample
 
