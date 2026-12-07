@@ -4,7 +4,7 @@ const { DocumentEditorContainer, Toolbar, Ribbon } = ej.documenteditor;
 DocumentEditorContainer.Inject(Toolbar, Ribbon);
 
 // The trailing slash is required: endpoints are built as `${SERVICE_URL}Export`.
-const SERVICE_URL = 'http://localhost:62869/api/documenteditor/';
+const SERVICE_URL = 'https://localhost:7194/api/DocumentEditor/';
 const PDF_MENU_ID = 'export-pdf';
 const NEW_MENU_ID = 'new-a4';
 
