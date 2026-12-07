@@ -10,6 +10,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Exam_Question_Paper.docx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\Exam_Question_Paper.docx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Syncfusion.DocToPDFConverter.Wpf" Version="35.2.15" />
     <PackageReference Include="Syncfusion.SfRichTextBoxAdv.WPF" Version="35.2.15" />
     <PackageReference Include="Syncfusion.SfRichTextRibbon.WPF" Version="35.2.15" />
